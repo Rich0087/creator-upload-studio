@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UploadContent Studio — Desktop Creator Publishing Tool</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --border: #272c37;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #fe2c55;
+      --accent-2: #25f4ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 21, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      padding: 64px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(37, 244, 238, 0.12);
+      color: var(--accent-2);
+      border: 1px solid rgba(37, 244, 238, 0.3);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      margin: 0 0 16px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 680px;
+      margin: 0 0 32px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin: 24px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .workflow {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 48px;
+    }
+    .workflow h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+    }
+    .workflow ol {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .workflow li {
+      margin-bottom: 10px;
+    }
+    .workflow strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--text); text-decoration: underline; }
+    a.inline { color: var(--accent-2); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="./index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          UploadContent Studio
+        </a>
+        <div class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="https://github.com/Rich0087/creator-upload-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Desktop Creator Publishing App</span>
+      <h1>Preview, configure, and publish your original videos to TikTok.</h1>
+      <p class="lead">
+        UploadContent Studio is a local desktop publishing workflow powered by TikTok Login Kit
+        and the TikTok Content Posting API. Creators review every video, write captions, choose
+        privacy and interaction settings manually, and confirm disclosure terms before publishing.
+      </p>
+    </section>
+
+    <section class="grid" aria-label="Key capabilities">
+      <div class="card">
+        <h3>Official TikTok OAuth</h3>
+        <p>Uses TikTok Login Kit with PKCE (S256). OAuth tokens are stored locally on the creator's desktop and can be revoked anytime in TikTok settings.</p>
+      </div>
+      <div class="card">
+        <h3>Full Pre-Publish Preview</h3>
+        <p>Queries creator account info and limits via the API, displays the connected creator's nickname and avatar, and previews the exact video before upload.</p>
+      </div>
+      <div class="card">
+        <h3>Creator-Controlled Settings</h3>
+        <p>No defaults are pre-selected. Creators explicitly choose privacy level, comment/duet/stitch permissions, and commercial content disclosures for every post.</p>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <h2>How UploadContent Studio Works</h2>
+      <ol>
+        <li><strong>Connect your account:</strong> Sign in with TikTok using Login Kit (<code>user.info.basic</code>, <code>video.upload</code>, <code>video.publish</code>).</li>
+        <li><strong>Inspect creator limits:</strong> The app calls <code>/v2/post/publish/creator_info/query/</code> to load your display name, allowed privacy levels, max video duration, and interaction availability.</li>
+        <li><strong>Review &amp; edit:</strong> Select a local MP4 file, watch the preview, and write or edit your caption (up to 2,200 characters).</li>
+        <li><strong>Configure disclosures:</strong> Manually select a privacy level, toggle Comment / Duet / Stitch permissions (unchecked by default), and declare Your Brand or Branded Content if applicable.</li>
+        <li><strong>Confirm &amp; publish:</strong> Acknowledge TikTok's Music Usage Confirmation (and Branded Content Policy when applicable) and choose Direct Post or Send to Drafts / Inbox.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>&copy; 2026 UploadContent Studio &middot; Published at <code>https://rich0087.github.io/creator-upload-studio/</code></div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Rich0087/creator-upload-studio" target="_blank" rel="noopener noreferrer">Support &amp; Source</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
