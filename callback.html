@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAuth Callback — UploadContent Studio</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #101318;
+      --border: #272c37;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #fe2c55;
+      --cyan: #25f4ee;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 21, 0.9);
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--accent));
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    main {
+      flex: 1;
+      padding: 56px 0;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      background: rgba(37, 244, 238, 0.1);
+    }
+    .badge.ok {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+    }
+    .badge.err {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+    }
+    p {
+      color: #d1d5db;
+      margin: 0 0 16px;
+    }
+    .code-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-all;
+      margin: 10px 0 16px;
+    }
+    .label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    button {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #232936;
+      color: var(--text);
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+    button:hover { opacity: 0.92; }
+    .hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="./index.html">
+          <span class="brand-dot" aria-hidden="true"></span>
+          UploadContent Studio
+        </a>
+        <div class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel" id="panel">
+      <span class="badge" id="statusBadge">OAuth Redirect Endpoint</span>
+      <h1 id="heading">UploadContent Studio OAuth Callback</h1>
+      <p id="message">
+        This page handles TikTok Login Kit OAuth redirects strictly inside your browser. No authorization codes, tokens, or account data are transmitted to or stored on any remote server.
+      </p>
+
+      <div id="codeSection" style="display:none;">
+        <div class="label">Authorization Code</div>
+        <div class="code-box" id="codeDisplay"></div>
+
+        <div id="stateWrap" style="display:none;">
+          <div class="label">State</div>
+          <div class="code-box" id="stateDisplay"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="primary" id="copyUrlBtn">Copy Full Callback URL</button>
+          <button type="button" id="copyCodeBtn">Copy Authorization Code</button>
+        </div>
+        <div class="hint" id="copyFeedback">
+          Paste the copied URL into your local app using <code>--exchange-url "&lt;PASTED_URL&gt;"</code>. You can safely close this tab after copying.
+        </div>
+      </div>
+
+      <div id="errorSection" style="display:none;">
+        <div class="label">Error Details</div>
+        <div class="code-box" id="errorDisplay"></div>
+        <div class="hint">Return to UploadContent Studio on your desktop and try connecting your TikTok account again.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="./index.html">Home</a> &middot;
+      <a href="./terms.html">Terms of Service</a> &middot;
+      <a href="./privacy.html">Privacy Policy</a> &middot;
+      &copy; 2026 UploadContent Studio
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const state = params.get("state");
+      const error = params.get("error");
+      const errorDesc = params.get("error_description");
+
+      const badge = document.getElementById("statusBadge");
+      const heading = document.getElementById("heading");
+      const message = document.getElementById("message");
+      const codeSection = document.getElementById("codeSection");
+      const errorSection = document.getElementById("errorSection");
+
+      async function copyText(text, btn, defaultLabel, feedbackText) {
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const feedback = document.getElementById("copyFeedback");
+        btn.textContent = "Copied!";
+        if (feedbackText) feedback.textContent = feedbackText;
+        setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+      }
+
+      if (code) {
+        badge.textContent = "Authorization Received";
+        badge.className = "badge ok";
+        heading.textContent = "TikTok Authorization Received";
+        message.textContent = "Your authorization code is ready strictly inside this browser tab. Copy the full callback URL below and paste it into UploadContent Studio on your desktop to finish connecting.";
+        document.getElementById("codeDisplay").textContent = code;
+        if (state) {
+          document.getElementById("stateDisplay").textContent = state;
+          document.getElementById("stateWrap").style.display = "block";
+        }
+        codeSection.style.display = "block";
+
+        document.getElementById("copyUrlBtn").addEventListener("click", function () {
+          copyText(
+            window.location.href,
+            this,
+            "Copy Full Callback URL",
+            "Full callback URL copied! Pass it to upload_tiktok.py --exchange-url \"<PASTED_URL>\"."
+          );
+        });
+        document.getElementById("copyCodeBtn").addEventListener("click", function () {
+          copyText(
+            code,
+            this,
+            "Copy Authorization Code",
+            "Authorization code copied! Pass it to upload_tiktok.py --exchange-code \"<CODE>\"."
+          );
+        });
+      } else if (error || errorDesc) {
+        badge.textContent = "Authorization Error";
+        badge.className = "badge err";
+        heading.textContent = "TikTok Authorization Failed";
+        message.textContent = "TikTok returned an error during sign-in.";
+        document.getElementById("errorDisplay").textContent = [error, errorDesc].filter(Boolean).join(": ");
+        errorSection.style.display = "block";
+      }
+    })();
+  </script>
+</body>
+</html>
